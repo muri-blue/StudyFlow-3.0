@@ -1,0 +1,40 @@
+# StudyFlow — API (fica em /etc/systemd/system/studyflow-api.service)
+[Unit]
+Description=StudyFlow API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=studyflow
+Group=studyflow
+WorkingDirectory=/opt/studyflow/api
+Environment=STUDYFLOW_BANCO=dbname=studyflow
+Environment=STUDYFLOW_MODO=producao
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/studyflow/venv/bin/waitress-serve --listen=127.0.0.1:8000 --threads=8 --trusted-proxy=127.0.0.1 "--trusted-proxy-headers=x-forwarded-for x-forwarded-proto" --clear-untrusted-proxy-headers app:app
+Restart=on-failure
+RestartSec=3
+
+# Proteções: o programa só lê o próprio código e não mexe no resto do sistema
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

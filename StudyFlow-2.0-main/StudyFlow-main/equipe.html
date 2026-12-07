@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudyFlow — Professores e equipe</title>
+    <script src="js/tema.js"></script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/gestao.css" />
+    <link rel="stylesheet" href="css/animacoes.css" />
+    <link rel="stylesheet" href="css/celular.css" />
+  </head>
+  <body>
+    <div class="app app--sem-lateral">
+      <aside id="sidebar" class="sidebar"></aside>
+
+      <main class="principal">
+        <header class="pagina__topo">
+          <div>
+            <h1 class="pagina__titulo">Professores e equipe</h1>
+            <p class="pagina__subtitulo">Crie as contas e escolha as turmas de cada professor</p>
+          </div>
+        </header>
+
+        <div class="gestao">
+          <p class="aviso-info">
+            <span data-icone="info" data-tamanho="18"></span>
+            <span>Cada pessoa recebe uma senha inicial para o primeiro acesso e depois cria a dela. O professor vê <strong>só os alunos das turmas dele</strong>.</span>
+          </p>
+
+          <section id="senhas" class="cartao secao-gestao" aria-labelledby="t-senhas" hidden>
+            <div class="secao-gestao__topo">
+              <div>
+                <h2 id="t-senhas" class="secao-gestao__titulo" tabindex="-1">Senhas para entregar</h2>
+                <p class="secao-gestao__sub">Elas <strong>só aparecem agora</strong>. Imprima, recorte e entregue cada uma à própria pessoa.</p>
+              </div>
+              <div id="senhas-total"></div>
+            </div>
+            <div class="acoes-linha acoes-linha--topo">
+              <button id="btn-entregues" type="button" class="botao-secundario">Já imprimi, pode esconder</button>
+              <button id="btn-imprimir" type="button" class="botao-primario">Imprimir senhas</button>
+            </div>
+            <div class="tabela-rola">
+              <table class="tabela-gestao tabela-empilha">
+                <thead>
+                  <tr><th>Nome</th><th>Função</th><th>Matrícula</th><th>Senha inicial</th></tr>
+                </thead>
+                <tbody id="senhas-linhas"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="cartao secao-gestao" aria-labelledby="t-equipe">
+            <div class="secao-gestao__topo">
+              <div>
+                <h2 id="t-equipe" class="secao-gestao__titulo">Contas</h2>
+                <p id="equipe-sub" class="secao-gestao__sub">Carregando…</p>
+              </div>
+              <button id="btn-novo" type="button" class="botao-primario botao-com-icone" disabled><span data-icone="plus" data-tamanho="18"></span>Nova conta</button>
+            </div>
+            <div id="equipe-tabela" class="tabela-rola" hidden>
+              <table class="tabela-gestao tabela-empilha">
+                <thead>
+                  <tr><th>Nome</th><th>Turmas</th><th>Situação</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="equipe-linhas"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <p class="nota-lgpd"><span data-icone="shield" data-tamanho="16"></span>Quando alguém sair da escola ou trocar de turma, atualize aqui: a mudança vale na hora.</p>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="modal-pessoa" class="modal" aria-labelledby="pessoa-titulo">
+      <form id="form-pessoa" class="modal__form" method="dialog" autocomplete="off" novalidate>
+        <div class="modal__topo">
+          <h2 id="pessoa-titulo" class="modal__titulo">Nova conta</h2>
+          <button type="button" class="botao-icone" data-fechar aria-label="Fechar">
+            <span data-icone="x" data-tamanho="18"></span>
+          </button>
+        </div>
+        <label id="campo-tipo" class="rotulo">
+          Tipo de conta
+          <select id="pessoa-tipo" class="entrada">
+            <option value="professor">Professor(a)</option>
+            <option value="secretaria">Secretaria de Educação</option>
+          </select>
+        </label>
+        <label class="rotulo">
+          Nome completo
+          <input id="pessoa-nome" class="entrada" type="text" maxlength="100" />
+        </label>
+        <label class="rotulo">
+          Matrícula (usada para entrar)
+          <input id="pessoa-matricula" class="entrada" type="text" maxlength="20" autocapitalize="off" spellcheck="false" />
+        </label>
+        <fieldset id="campo-turmas" class="turmas-campo">
+          <legend class="rotulo">Turmas</legend>
+          <ul id="pessoa-turmas" class="turmas-escolhidas" aria-live="polite"></ul>
+          <select id="turma-escola" class="entrada" aria-label="Escola"></select>
+          <div class="turmas-campo__linha">
+            <select id="turma-serie" class="entrada" aria-label="Ano">
+              <option value="1">1º ano</option>
+              <option value="2">2º ano</option>
+              <option value="3">3º ano</option>
+              <option value="4">4º ano</option>
+              <option value="5">5º ano</option>
+              <option value="6">6º ano</option>
+              <option value="7">7º ano</option>
+              <option value="8">8º ano</option>
+              <option value="9">9º ano</option>
+            </select>
+            <select id="turma-letra" class="entrada" aria-label="Turma">
+              <option value="a">A</option>
+              <option value="b">B</option>
+              <option value="c">C</option>
+              <option value="d">D</option>
+              <option value="e">E</option>
+              <option value="f">F</option>
+            </select>
+            <button id="btn-turma" type="button" class="botao-secundario">Adicionar</button>
+          </div>
+        </fieldset>
+        <p id="pessoa-erro" class="modal__erro" role="alert" hidden></p>
+        <div class="modal__acoes">
+          <button type="button" class="botao-secundario" data-fechar>Cancelar</button>
+          <button id="pessoa-salvar" type="submit" class="botao-primario">Criar conta</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Só aparece no papel: um cartão de senha por pessoa -->
+    <div id="folhas" class="folhas"></div>
+
+    <script src="js/auth.js"></script>
+    <script>Auth.exigir("secretaria");</script>
+    <script src="js/icones.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/conquistas.js"></script>
+    <script src="js/lembretes.js"></script>
+    <script src="js/aceite.js"></script>
+    <script src="js/rede.js"></script>
+    <script src="js/senhas.js"></script>
+    <script src="js/equipe.js"></script>
+  </body>
+</html>

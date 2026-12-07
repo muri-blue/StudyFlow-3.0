@@ -1,0 +1,10 @@
+BACKUP DO STUDYFLOW
+
+codigo/   o site, a API (Python) e as configuracoes do servidor
+banco.sql copia COMPLETA do banco (as senhas vao embaralhadas, com argon2)
+
+Guarde somente em repositorio PRIVADO: o banco tem nomes e dados das contas.
+
+Para restaurar: criar um banco PostgreSQL 16 vazio e rodar
+  psql -d studyflow -f banco.sql
+As senhas das contas continuam as mesmas.
